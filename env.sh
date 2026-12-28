@@ -1,4 +1,10 @@
-# Herramientas instaladas con winget (sesiones abiertas antes de instalarlas no las ven en PATH)
-P="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages"
-export PATH="$P/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261215-ucrt-x86_64/bin:$P/Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe/cmake-4.4.4-windows-x86_64/bin:$P/Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe:$P/Ccache.Ccache_Microsoft.Winget.Source_8wekyb3d8bbwe/ccache-4.14.4-windows-x86_64:$PATH"
+# Pone el compilador en PATH: el que baja el instalador (ps2-native-recomp/tools/portable) o, si no esta, el de winget
+P="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ps2-native-recomp/tools/portable"
+if [ -f "$P/llvm-mingw/bin/clang++.exe" ]; then
+  export PATH="$P/llvm-mingw/bin:$P/cmake/bin:$P/ninja:$P/python:$P/mingit/usr/bin:$P/busybox:$PATH"
+elif command -v cygpath > /dev/null; then
+  P="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages"
+  for d in "$P"/MartinStorsjo.LLVM-MinGW.UCRT_*/*/bin "$P"/Kitware.CMake_*/*/bin "$P"/Ninja-build.Ninja_* "$P"/Ccache.Ccache_*/*; do [ ! -d "$d" ] || PATH="$d:$PATH"; done
+  export PATH
+fi
 export MSYS_NO_PATHCONV=1

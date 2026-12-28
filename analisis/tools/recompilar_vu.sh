@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
-# Compiles the vector unit programs that playing in a window recorded into games/rth_pal/vu1 and vu0, and rebuilds the game.
+# Traduce y compila el juego, con los programas de las unidades vectoriales que se hayan grabado jugando (games/rth_pal/vu1 y vu0).
+# JETLI_TODO=1 (el instalador) ensena todo lo que dice la compilacion.
+set -o pipefail
 here="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$here/env.sh"
 unset MSYS_NO_PATHCONV
-mkdir -p "$here/analisis/registros"
+reg="$here/analisis/registros"
+mkdir -p "$reg"
 cd "$here/ps2-native-recomp" || exit 1
+filtro='^==|VU programs|error|Play it'
+[ -z "$JETLI_TODO" ] || filtro=''
+mkdir -p games/rth_pal/vu1 games/rth_pal/vu0
 echo "Programas VU grabados: $(ls games/rth_pal/vu1 games/rth_pal/vu0 | grep -c '\.bin$')"
-bash scripts/port.sh rth_pal games/rth_pal/disc.iso --native-only --no-explore 2>&1 | tee "$here/analisis/registros/port_ultimo.log" | grep -E '^==|VU programs|error|Play it'
-# Mas de 50 fps (HZ en Ajustes.bat): port.sh acaba de reescribir el codigo traducido; se vuelve a meter el parche del tiempo y se enlaza otra vez
-{ [ ! -f "$here/analisis/tools/parche_hz.py" ] || python "$here/analisis/tools/parche_hz.py" .; } && { [ ! -f "$here/analisis/tools/parche_pasos.py" ] || python "$here/analisis/tools/parche_pasos.py" .; } && { [ ! -f "$here/analisis/tools/parche_gif.py" ] || python "$here/analisis/tools/parche_gif.py" .; } && python "$here/analisis/tools/parche_vu0.py" . && ninja -C build/native-rth_pal ps2run.exe > "$here/analisis/registros/compilar_ultimo.log" 2>&1 && echo "Parche de fps: listo" || { echo "Parche de fps: fallo (mira analisis/registros/compilar_ultimo.log)"; tail -n 20 "$here/analisis/registros/compilar_ultimo.log"; }
+bash scripts/port.sh rth_pal games/rth_pal/disc.iso --native-only --no-explore 2>&1 | tee "$reg/port_ultimo.log" | grep -E "$filtro" || exit 1
+# port.sh acaba de reescribir el codigo traducido: se vuelven a meter los parches (mas de 50 fps y calculo vectorial) y se enlaza otra vez
+python "$here/analisis/tools/parche_fps.py" . && python "$here/analisis/tools/parche_vu0.py" . || { echo "Parche de fps: fallo"; exit 1; }
+if ninja ${PS2_JOBS:+-j$PS2_JOBS} -C build/native-rth_pal ps2run.exe 2>&1 | tee "$reg/compilar_ultimo.log" | grep -E "${filtro:-.}"; [ "${PIPESTATUS[0]}" = 0 ]; then
+  echo "Parche de fps: listo"
+else
+  echo "Parche de fps: fallo (mira analisis/registros/compilar_ultimo.log)"; tail -n 20 "$reg/compilar_ultimo.log"; exit 1
+fi

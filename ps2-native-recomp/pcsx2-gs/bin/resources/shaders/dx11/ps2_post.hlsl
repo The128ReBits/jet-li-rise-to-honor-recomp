@@ -188,14 +188,14 @@ float in_sun(float3 at, float3 n, int2 p, float t)
 			if (all(qa >= 0) && all(qa < int2(size.zw)))
 			{
 				float3 v = place_small(t0, qa) - at;
-				float l2 = dot(v, v), l = sqrt(l2);
-				high.x = max(high.x, lerp(low.x, dot(v, view) / l, saturate(1.5 * (1 - l / radius))));
+				float l = length(v), front = max(dot(v, view), 0); // well in front of the point: a thing with air behind it, not a wall
+				high.x = max(high.x, lerp(low.x, dot(v, view) / l, saturate(1.5 * (1 - sqrt(l * l + front * front * 1.5) / radius))));
 			}
 			if (all(qb >= 0) && all(qb < int2(size.zw)))
 			{
 				float3 v = place_small(t0, qb) - at;
-				float l2 = dot(v, v), l = sqrt(l2);
-				high.y = max(high.y, lerp(low.y, dot(v, view) / l, saturate(1.5 * (1 - l / radius))));
+				float l = length(v), front = max(dot(v, view), 0); // well in front of the point: a thing with air behind it, not a wall
+				high.y = max(high.y, lerp(low.y, dot(v, view) / l, saturate(1.5 * (1 - sqrt(l * l + front * front * 1.5) / radius))));
 			}
 		}
 		float h1 = acos(clamp(high.x, -1, 1)), h0 = -acos(clamp(high.y, -1, 1));
@@ -618,7 +618,9 @@ float threads(float2 p, float t)
 		c.rgb += (c.rgb * 1.1 + .03) * threads((w.xz + w.y * .5) * 3.2, glow.w) * low * more.z * (.35 + .65 * saturate(dot(n, up.xyz) + .3)) * (1 - smoothstep(12, 30, z0));
 	}
 	// lamps, signs and fire send light out: shade does not darken them
-	c.rgb *= lerp(light.a, 1, smoothstep(.75 * WHITE, WHITE, k0) * .8);
+	// a corner of bright skin lights itself, a black one does not (the many bounces of Jimenez and others, worked out); and none is a hole
+	float3 bright = saturate(was / WHITE), many = max(light.a, ((light.a * (2.0404 * bright - .3324) + (.6417 - 4.7951 * bright)) * light.a + (2.7552 * bright + .6903)) * light.a);
+	c.rgb *= lerp(.15 + .85 * many, 1, smoothstep(.75 * WHITE, WHITE, k0) * .8);
 	c.rgb += light.rgb * (was / max(k0, .04)) * (1 - k0 * .5);
 	if (up.w > 0)
 	{
