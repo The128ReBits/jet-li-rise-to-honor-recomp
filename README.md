@@ -25,9 +25,19 @@ code is translated to C++ and compiled for your PC, with a new layer of light an
 
 ![Alley: PS2 on the left, PC on the right](docs/capturas/callejon.jpg)
 ![Restaurant: PS2 on the left, PC on the right](docs/capturas/restaurante.jpg)
-![Close-up: PS2 on the left, PC on the right](docs/capturas/personajes.jpg)
+![Characters: PS2 on the left, PC on the right](docs/capturas/personajes.jpg)
+![Face: PS2 on the left, PC on the right](docs/capturas/cara.jpg)
 
-*Left: PS2 resolution, no effects. Right: this port with my settings and my own HD texture pack, which is not in this repository.*
+*Left: the original PS2 picture, 640×512 with nothing on. Right: this port with new lighting and my own HD texture pack, which is not in this repository.*
+
+### Install
+
+1. Download `Instalar-Rise-to-Honor-PC.exe` from [Releases](https://github.com/The128ReBits/jet-li-rise-to-honor-recomp/releases) and open it.
+2. Choose the ISO of your own European PAL disc (SCES-51971) and a folder.
+3. Wait: the game is translated and compiled on your PC. It downloads about 300 MB of tools.
+
+You need 64-bit Windows 10 or 11, a processor with AVX2 and 1.3 GB free. No administrator rights; to uninstall, delete the folder.
+The program is not signed, so Windows may warn about it. If you prefer plain scripts, download the zip instead, unpack it and open `INSTALAR.bat`.
 
 ### What it adds
 
@@ -65,7 +75,16 @@ juego se traduce a C++ y se compila para tu PC, y encima lleva una capa nueva de
 > **Aquí no está el juego.** Ni la imagen del disco, ni código traducido, ni texturas, ni el programa ya hecho. Necesitas tu propio disco PAL (SCES-51971).
 > Proyecto de fans no oficial, sin relación con Sony ni con Jet Li.
 
-*En las comparativas, a la izquierda la resolución de PS2 sin efectos; a la derecha, el port con mis ajustes y mi pack de texturas HD, que no va en este repositorio.*
+*En las comparativas, a la izquierda la imagen original de PS2, a 640×512 y sin nada puesto; a la derecha, el port con la iluminación nueva y mi pack de texturas HD, que no va en este repositorio.*
+
+### Instalar
+
+1. Descarga `Instalar-Rise-to-Honor-PC.exe` de [Releases](https://github.com/The128ReBits/jet-li-rise-to-honor-recomp/releases) y ábrelo.
+2. Elige la ISO de tu propio disco PAL europeo (SCES-51971) y una carpeta.
+3. Espera: el juego se traduce y se compila en tu PC. Descarga unos 300 MB de herramientas.
+
+Hace falta Windows 10 u 11 de 64 bits, un procesador con AVX2 y 1.3 GB libres. Sin permisos de administrador; para desinstalarlo, borra la carpeta.
+El programa no va firmado y Windows puede avisar. Si prefieres scripts a la vista, descarga el zip, descomprímelo y abre `INSTALAR.bat`.
 
 ### Qué añade
 
@@ -89,10 +108,9 @@ Ahí, dibujando a unos 4K, una escena da 229 fps sin efectos y 212 con el aspect
 ## Build it yourself / Compilarlo a mano
 
 How the recompiler is used is in [ps2-native-recomp/README.md](ps2-native-recomp/README.md); the game's steps are in [LEEME.md](LEEME.md).
-Three patch scripts for more than 50 fps are not here yet, because they quote lines of the translated game code; I am rewriting them.
-Until then leave `HZ` at 50.
+`INSTALAR.bat` does every step; `Recompilar.cmd` builds again after a change or after playing.
 
-*Faltan todavía tres parches para pasar de 50 fps, porque citan líneas del código traducido del juego; los estoy rehaciendo. Hasta entonces, deja `HZ` en 50.*
+*`INSTALAR.bat` hace todos los pasos; `Recompilar.cmd` vuelve a compilar tras un cambio o después de jugar.*
 
 ## Credits and license / Créditos y licencia
 
