@@ -11,10 +11,13 @@ $juego = Join-Path $motor 'games\rth_pal'
 $es = (Get-UICulture).TwoLetterISOLanguageName -eq 'es'
 if ($Exe) { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false }
 $registro = Join-Path $raiz 'instalacion.log'
-Set-Content -LiteralPath $registro -Value "Instalacion $(Get-Date -Format s)" -Encoding UTF8
+# abierto todo el rato y compartido: que un antivirus o el bloc de notas lo lea no puede parar la instalacion
+$nota = New-Object IO.StreamWriter ([IO.File]::Open($registro, 'Create', 'Write', 'ReadWrite')), (New-Object Text.UTF8Encoding $true)
+$nota.AutoFlush = $true
+$nota.WriteLine("Instalacion $(Get-Date -Format s)")
 
 function T([string]$e, [string]$i) { if ($es) { $e } else { $i } }
-function Apunta([string]$t) { Add-Content -LiteralPath $registro -Value $t -Encoding UTF8 }
+function Apunta([string]$t) { $nota.WriteLine($t) }
 function Paso([string]$t) { Apunta "== $t"; if ($Exe) { [Console]::WriteLine("@paso $t") } else { Write-Host "`n$t" -ForegroundColor Yellow } }
 $script:ultimo = -1
 function Pct([double]$p) {

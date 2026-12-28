@@ -33,11 +33,11 @@ $ProgressPreference = 'SilentlyContinue'
 # Every tool is one official zip. Probe is a file that must exist after unpacking; Top is the single folder the zip
 # wraps its files in (empty when the files sit at the top of the zip).
 $tools = @(
-    @{ Name = 'llvm-mingw'; Title = 'llvm-mingw 20260908 (clang 23.1.1, UCRT, x86_64)'
-       File = 'llvm-mingw-20260908-ucrt-x86_64.zip'
-       Url  = 'https://github.com/mstorsjo/llvm-mingw/releases/download/20260908/llvm-mingw-20260908-ucrt-x86_64.zip'
-       Sha256 = '1bcf74d06b724aeecaa6412ca85f5b26fb1da770e7cdcefa9263c9c5c3ad34b6'; Size = 190677197
-       Top = 'llvm-mingw-20260908-ucrt-x86_64'; Probe = 'bin\clang++.exe' },
+    @{ Name = 'llvm-mingw'; Title = 'llvm-mingw 20261215 (clang 23.1.8, UCRT, x86_64)'
+       File = 'llvm-mingw-20261215-ucrt-x86_64.zip'
+       Url  = 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip'
+       Sha256 = '3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797'; Size = 190743735
+       Top = 'llvm-mingw-20261215-ucrt-x86_64'; Probe = 'bin\clang++.exe' },
     @{ Name = 'cmake'; Title = 'CMake 4.4.4'
        File = 'cmake-4.4.4-windows-x86_64.zip'
        Url  = 'https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-windows-x86_64.zip'

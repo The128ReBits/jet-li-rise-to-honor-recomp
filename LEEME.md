@@ -7,13 +7,14 @@ juego, ni el programa compilado, ni las texturas se pueden repartir.
 
 | Abre | Para |
 |---|---|
+| `INSTALAR.bat` | Instalar desde la ISO de tu disco (lo mismo que hace `Instalar-Rise-to-Honor-PC.exe`) |
 | `Jugar.bat` | Jugar |
 | `Ajustes.bat` | El configurador (`Configurador.exe`): imagen, iluminación, efectos, rendimiento, sonido y teclas |
 | `GrabarPartida.bat` | Jugar apuntando los botones, para repetir la partida exacta |
 | `RepetirEnVentana.bat` | Ver en la ventana la última partida grabada |
 | `VerPartida.cmd` | Sacar vídeo, fotos e informe de fps de la última partida |
 | `RenderizarHD.bat` | Hacer el pack de texturas HD entero (unas 18-19 horas). Se puede cerrar y seguir otro día |
-| `Recompilar.cmd` | Volver a compilar (mete los programas gráficos nuevos que se hayan visto jugando) |
+| `Recompilar.cmd` | Volver a compilar (mete los programas gráficos nuevos que se hayan visto jugando: hazlo tras jugar un rato y va más rápido) |
 
 En el juego: F1 menú, F3 quita y pone los efectos (para comparar), F5 guardar rápido, F8 cargar, F9 informe de un fallo, F11 pantalla completa.
 
@@ -43,7 +44,7 @@ En el juego: F1 menú, F3 quita y pone los efectos (para comparar), F5 guardar r
   grabaciones, texturas y registros (`logs/`).
 - `analisis/tools/`: las herramientas propias de este port.
   - `recompilar_vu.sh`: todo el proceso de compilar. Los `parche_*.py` son los cambios sobre el código traducido:
-    más de 50 fps (`hz`, `pasos`), envío de gráficos (`gif`) y cálculo vectorial (`vu0`).
+    más de 50 fps y envío de gráficos (`parche_fps.py`) y cálculo vectorial (`parche_vu0.py`).
   - `pgo.sh`: mide qué partes del código se usan más al jugar, y el compilador las hace más rápidas (`build/pgo/`).
   - `bench.sh`: mide la velocidad con las partidas de `games/rth_pal/pruebas/`.
   - `extraer_texturas.py`: saca del disco **todas** las texturas del juego (6864) sin jugar ni ampliar nada, en medio minuto.
