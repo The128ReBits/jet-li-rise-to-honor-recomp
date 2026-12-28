@@ -10,6 +10,9 @@ mkdir -p "$reg"
 cd "$here/ps2-native-recomp" || exit 1
 ensena() { if [ -n "$JETLI_TODO" ]; then cat; else grep -E "$1"; fi || true; }
 mkdir -p games/rth_pal/vu1 games/rth_pal/vu0
+# los que ya se conocen se montan con trozos del ejecutable del disco: sin ellos el juego los interpreta y va a menos de 10 fps
+[ -f games/rth_pal/disc/SCES_519.71 ] || python scripts/disc.py extract games/rth_pal/disc.iso games/rth_pal/disc SCES_519.71 > /dev/null
+python "$here/analisis/tools/programas_vu.py" montar games/rth_pal "$here/analisis/instalador/recetas_vu.json" || exit 1
 echo "Programas VU grabados: $(ls games/rth_pal/vu1 games/rth_pal/vu0 | grep -c '\.bin$')"
 if [ -n "$JETLI_TODO" ]; then
   # port.sh guarda la cuenta de ninja en sus registros: se saca de ahi cada 2 s para que la barra del instalador se mueva
