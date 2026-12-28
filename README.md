@@ -1,28 +1,102 @@
-# Jet Li: Rise to Honor / Cuestión de Honor: PC port (source only)
+<p align="center"><img src="docs/capturas/portada.jpg" alt="Rise to Honor / Jet Li: Cuestión de Honor - PC port" width="100%"></p>
 
-Work in progress. Native PC port of the PS2 game (PAL, SCES-51971) by static recompilation.
+<p align="center">
+<img src="https://img.shields.io/badge/status-pre--alpha-c4331e" alt="status: pre-alpha">
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2b6cb0" alt="Windows 10 and 11">
+<img src="https://img.shields.io/badge/DirectX-11%20%7C%2012-444" alt="DirectX 11 and 12">
+<img src="https://img.shields.io/badge/license-GPL--3.0-3a7d44" alt="GPL-3.0">
+</p>
 
-**There is no game here.** No disc image, no translated game code, no textures, no built program. You need your own disc.
-This is an unofficial fan project, not connected with the owners of the game.
+<p align="center"><b><a href="#english">English</a> · <a href="#español">Español</a></b></p>
 
-## What it adds
+<p align="center">Made by <b>The128ReBits</b> ·
+<a href="https://www.youtube.com/@The128ReBits">YouTube</a> ·
+<a href="https://www.moddb.com/members/the128rebits">ModDB</a> ·
+<a href="https://ko-fi.com/the128rebits">Ko-fi</a> ·
+<a href="https://www.patreon.com/The128ReBits">Patreon</a></p>
 
-- Frame rates over 50 fps, high internal resolution, DirectX 11 and 12.
-- Light and picture effects: ambient occlusion, wet floor reflections, glow, soft shadows, fog, rim light, relief and gloss, skin, ACES tones.
-- A configurator with a live before/after preview taken from the game itself.
-- Tools to dump the textures and make an HD pack from your own copy.
-- Recording and replaying of button presses.
+## English
 
-Instructions are in Spanish in [LEEME.md](LEEME.md); how the recompiler is used is in [ps2-native-recomp/README.md](ps2-native-recomp/README.md).
+A native Windows port of the PS2 game **Rise to Honor** (*Jet Li: Cuestión de Honor* in Spain), made by **static recompilation**: the game's own
+code is translated to C++ and compiled for your PC, with a new layer of light and picture effects on top.
 
-## What is missing
+> **There is no game here.** No disc image, no translated game code, no textures, no built program. You need your own PAL disc (SCES-51971).
+> Unofficial fan project, not connected with Sony or Jet Li.
 
-Three patch scripts (`parche_hz.py`, `parche_pasos.py`, `parche_gif.py`) are left out because they quote lines of the translated game code.
-Without them the game builds without the over-50-fps timing changes, so leave `HZ` at 50. A build from a clean copy of this repository has not been tested.
+![Alley: PS2 on the left, PC on the right](docs/capturas/callejon.jpg)
+![Restaurant: PS2 on the left, PC on the right](docs/capturas/restaurante.jpg)
+![Close-up: PS2 on the left, PC on the right](docs/capturas/personajes.jpg)
 
-## Credits and license
+*Left: PS2 resolution, no effects. Right: this port with my settings and my own HD texture pack, which is not in this repository.*
+
+### What it adds
+
+| | |
+|---|---|
+| **Picture** | High internal resolution (4K and up), 16:9 without stretching, 16x anisotropic filtering, edge smoothing, sharpening |
+| **Speed** | Up to 240 fps instead of 50, with the game still running at its right speed |
+| **Light** | Ambient occlusion, soft shadows, wet floor reflections, glow, light shafts, fog, rim light, relief and gloss, skin |
+| **Film** | ACES tones, depth of field, grain, vignette, and ready-made looks |
+| **Settings** | A configurator with everything in one place; most changes apply while you play |
+| **Textures** | Tools to dump the textures of your copy and build your own HD pack |
+| **Extras** | Quick save (F5) and load (F8), recording and replaying of button presses, DirectX 11 or 12 |
+
+### Ready-made looks
+
+![Hong Kong, fog, noir and comic looks](docs/capturas/aspectos.jpg)
+
+### Configurator
+
+![Configurator](docs/capturas/configurador.jpg)
+
+### Status
+
+Pre-alpha. It plays, but it has not been tested from start to end, and only on one PC (Ryzen 7 5700X3D, RTX 5070 Ti).
+There, with everything drawn at about 4K, one scene gives 229 fps without effects and 212 with the *Remaster* look.
+The configurator and the detailed instructions ([LEEME.md](LEEME.md)) are in Spanish only for now.
+
+Found a bug? Open an [issue](https://github.com/The128ReBits/jet-li-rise-to-honor-recomp/issues).
+
+## Español
+
+Port nativo para Windows del juego de PS2 **Jet Li: Cuestión de Honor** (*Rise to Honor*), hecho con **recompilación estática**: el código del propio
+juego se traduce a C++ y se compila para tu PC, y encima lleva una capa nueva de iluminación y efectos.
+
+> **Aquí no está el juego.** Ni la imagen del disco, ni código traducido, ni texturas, ni el programa ya hecho. Necesitas tu propio disco PAL (SCES-51971).
+> Proyecto de fans no oficial, sin relación con Sony ni con Jet Li.
+
+*En las comparativas, a la izquierda la resolución de PS2 sin efectos; a la derecha, el port con mis ajustes y mi pack de texturas HD, que no va en este repositorio.*
+
+### Qué añade
+
+| | |
+|---|---|
+| **Imagen** | Resolución interna alta (4K y más), 16:9 sin estirar, anisotrópico x16, suavizado de bordes y nitidez |
+| **Velocidad** | Hasta 240 fps en vez de 50, con el juego a su velocidad correcta |
+| **Luz** | Oclusión ambiental, sombras suaves, reflejos en suelo mojado, resplandor, rayos de luz, niebla, luz de contorno, relieve y brillo, piel |
+| **Cine** | Tonos ACES, fondo desenfocado, grano, viñeta y aspectos ya preparados |
+| **Ajustes** | Un configurador con todo en un sitio; casi todo cambia al momento mientras juegas |
+| **Texturas** | Herramientas para sacar las texturas de tu copia y hacerte tu pack HD |
+| **Extras** | Guardado rápido (F5) y carga (F8), grabar y repetir partidas, DirectX 11 o 12 |
+
+### Estado
+
+Pre-alpha. Se juega, pero no está probado de principio a fin y solo en un PC (Ryzen 7 5700X3D, RTX 5070 Ti).
+Ahí, dibujando a unos 4K, una escena da 229 fps sin efectos y 212 con el aspecto *Remaster*. Instrucciones completas en [LEEME.md](LEEME.md).
+
+¿Algún fallo? Cuéntalo en [Issues](https://github.com/The128ReBits/jet-li-rise-to-honor-recomp/issues).
+
+## Build it yourself / Compilarlo a mano
+
+How the recompiler is used is in [ps2-native-recomp/README.md](ps2-native-recomp/README.md); the game's steps are in [LEEME.md](LEEME.md).
+Three patch scripts for more than 50 fps are not here yet, because they quote lines of the translated game code; I am rewriting them.
+Until then leave `HZ` at 50.
+
+*Faltan todavía tres parches para pasar de 50 fps, porque citan líneas del código traducido del juego; los estoy rehaciendo. Hasta entonces, deja `HZ` en 50.*
+
+## Credits and license / Créditos y licencia
 
 GPL-3.0, see [LICENSE](LICENSE) and [ps2-native-recomp/NOTICE.txt](ps2-native-recomp/NOTICE.txt).
 
-- `ps2-native-recomp/` is a modified copy (December 2026) of [exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp), commit 265be95.
+- `ps2-native-recomp/` is a modified copy (December 2026) of [exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp), commit 265be95, by Samir Nuri.
 - Its graphics part comes from [PCSX2](https://github.com/PCSX2/pcsx2); the changes are listed in `ps2-native-recomp/pcsx2-gs/CHANGES.txt`.
