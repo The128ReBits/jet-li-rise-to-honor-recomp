@@ -70,7 +70,7 @@ try {
     Paso (T 'Descargando las herramientas para compilar (unos 300 MB)' 'Downloading the build tools (about 300 MB)')
     $hecho = 0; $deEste = 0
     & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$motor\scripts\portable.ps1" -ForApp | ForEach-Object {
-        if ($_ -match '^@app download (\d+) (\d+)') { $deEste = [double]$matches[2]; Pct (3 + 27 * [Math]::Min(1, ($hecho + [double]$matches[1]) / 298MB)) }
+        if ($_ -match '^@app download (\d+) (\d+)') { $deEste = [double]$matches[2]; Pct (3 + 27 * [Math]::Min(1.0, ($hecho + [double]$matches[1]) / 298MB)) }
         else { Apunta $_; if ($_ -match 'checksum ok') { $hecho += $deEste; $deEste = 0 } }
     }
     if ($LASTEXITCODE -ne 0) { throw (T 'No se han podido descargar las herramientas. Mira la conexión y vuelve a intentarlo: sigue donde se quedó.' 'The tools could not be downloaded. Check the connection and try again: it continues where it stopped.') }

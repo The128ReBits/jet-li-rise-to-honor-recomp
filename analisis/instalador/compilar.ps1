@@ -7,7 +7,7 @@ New-Item -ItemType Directory -Force -Path $Salida | Out-Null
 $Salida = (Get-Item -LiteralPath $Salida).FullName
 $zip = Join-Path $Salida 'Rise-to-Honor-PC-instalacion-manual.zip'
 $exe = Join-Path $Salida 'Instalar-Rise-to-Honor-PC.exe'
-git -C $raiz archive --format=zip "--output=$zip" HEAD ':(exclude)docs' ':(exclude)ps2-native-recomp/docs' ':(exclude)ps2-native-recomp/tests'
+git -C $raiz archive --format=zip "--output=$zip" HEAD ':(exclude)docs' ':(exclude)ps2-native-recomp/docs'
 if ($LASTEXITCODE -ne 0) { throw 'git archive ha fallado' }
 $net = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $icono = Join-Path $raiz 'ps2-native-recomp\assets\icon.ico'
