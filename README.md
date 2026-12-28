@@ -36,7 +36,7 @@ code is translated to C++ and compiled for your PC, with a new layer of light an
 2. Choose the ISO of your own European PAL disc (SCES-51971) and a folder.
 3. Wait: the game is translated and compiled on your PC. It downloads about 300 MB of tools.
 
-You need 64-bit Windows 10 or 11, a processor with AVX2 and 1.3 GB free. No administrator rights; to uninstall, delete the folder.
+You need 64-bit Windows 10 or 11, a processor with AVX2 and 4 GB free to install (it ends up using about 1.3 GB, plus the ISO if that is on another drive). No administrator rights; to uninstall, delete the folder.
 The program is not signed, so Windows may warn about it. If you prefer plain scripts, download the zip instead, unpack it and open `INSTALAR.bat`.
 
 ### What it adds
@@ -83,7 +83,7 @@ juego se traduce a C++ y se compila para tu PC, y encima lleva una capa nueva de
 2. Elige la ISO de tu propio disco PAL europeo (SCES-51971) y una carpeta.
 3. Espera: el juego se traduce y se compila en tu PC. Descarga unos 300 MB de herramientas.
 
-Hace falta Windows 10 u 11 de 64 bits, un procesador con AVX2 y 1.3 GB libres. Sin permisos de administrador; para desinstalarlo, borra la carpeta.
+Hace falta Windows 10 u 11 de 64 bits, un procesador con AVX2 y 4 GB libres para instalar (al final ocupa 1,3 GB, más la ISO si está en otra unidad). Sin permisos de administrador; para desinstalarlo, borra la carpeta.
 El programa no va firmado y Windows puede avisar. Si prefieres scripts a la vista, descarga el zip, descomprímelo y abre `INSTALAR.bat`.
 
 ### Qué añade
